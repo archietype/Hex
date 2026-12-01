@@ -127,28 +127,6 @@
         }
       }
     },
-    "Check for Updates" : {
-      "comment" : "Check for updates button in About section of Settings",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach Updates suchen"
-          }
-        }
-      }
-    },
-    "Check for Updates…" : {
-      "comment" : "Check for updates button in top menu",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche nach Updates…"
-          }
-        }
-      }
-    },
     "Choose a transcription model" : {
 
     },

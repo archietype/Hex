@@ -1,21 +1,8 @@
-# Hex Has Moved
-
-Hex has moved to **[anomalyco/hex](https://github.com/anomalyco/hex)**. This Swift app is no longer maintained.
-Download the new app at **[hex.kitlangton.com](https://hex.kitlangton.com)**, and please file new issues on [anomalyco/hex](https://github.com/anomalyco/hex/issues).
-This repository preserves the original Swift app, its history, and its releases.
-
-## Legacy Swift App
+# Hex
 
 Press-and-hold a hotkey to transcribe your voice and paste the result wherever you're typing.
 
-**[Download the legacy Swift version](https://hex-updates.s3.us-east-1.amazonaws.com/hex-latest.dmg)**
-
 > **Note:** Hex is currently only available for **Apple Silicon** Macs.
-
-Or download via homebrew:
-```bash
-brew install --cask kitlangton-hex
-```
 
 The Swift version supports [Parakeet TDT v3](https://github.com/FluidInference/FluidAudio)
 through [FluidAudio](https://github.com/FluidInference/FluidAudio) and
@@ -33,11 +20,7 @@ Once you've configured a global hotkey, there are **two recording modes**:
 
 ## Contributing
 
-For the Rust beta, new features, and current development, use
-**[anomalyco/hex](https://github.com/anomalyco/hex)**.
-Issues specific to the legacy Swift app can still be reported
-[here](https://github.com/kitlangton/Hex/issues). Please discuss substantial legacy
-changes before opening a pull request.
+Report issues and propose changes in this repository.
 
 ### Changelog workflow
 
@@ -45,7 +28,7 @@ changes before opening a pull request.
 - **For humans:** Run `bunx changeset` when your PR needs release notes. Pick `patch`, `minor`, or `major` and write a short summary—this creates a `.changeset/*.md` fragment.
 - Check what will ship with `bunx changeset status --verbose`.
 - `npm run sync-changelog` (or `bun run tools/scripts/sync-changelog.ts`) mirrors the root `CHANGELOG.md` into `Hex/Resources/changelog.md` so the in-app sheet always matches GitHub releases.
-- The release tool consumes the pending fragments, bumps `package.json` + `Info.plist`, regenerates `CHANGELOG.md`, and feeds the resulting section to GitHub + Sparkle automatically. Releases fail fast if no changesets are queued, so you can't forget.
+- The release tool consumes the pending fragments, bumps `package.json` + `Info.plist`, regenerates `CHANGELOG.md`, and feeds the resulting section to GitHub automatically. Releases fail fast if no changesets are queued, so you can't forget.
 - If you truly need to ship without pending Changesets (for example, re-running a failed publish), the release script will now prompt you to confirm and choose a `patch`/`minor`/`major` bump interactively before continuing.
 
 ## License

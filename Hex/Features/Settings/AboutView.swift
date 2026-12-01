@@ -1,12 +1,10 @@
 import ComposableArchitecture
 import Inject
 import SwiftUI
-import Sparkle
 
 struct AboutView: View {
     @ObserveInjection var inject
     @Bindable var store: StoreOf<SettingsFeature>
-    @State var viewModel = CheckForUpdatesViewModel.shared
     @State private var showingChangelog = false
 
     var body: some View {
@@ -16,11 +14,7 @@ struct AboutView: View {
                     Label("Version", systemImage: "info.circle")
                     Spacer()
                     Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown")
-                    Button("Check for Updates") {
-                        viewModel.checkForUpdates()
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(!viewModel.canCheckForUpdates)
+
                 }
                 HStack {
                     Label("Changelog", systemImage: "doc.text")
@@ -41,14 +35,6 @@ struct AboutView: View {
                     Link("Visit our GitHub", destination: URL(string: "https://github.com/kitlangton/Hex/")!)
                 }
 
-                if RustBetaAnnouncement.isAvailable {
-                    HStack {
-                        Label("New Rust beta", systemImage: "hexagon")
-                        Spacer()
-                        Link("Try the beta", destination: RustBetaAnnouncement.downloadURL)
-                    }
-                }
-                
                 HStack {
                     Label("Support the developer", systemImage: "heart")
                     Spacer()
